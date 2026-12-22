@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>SIM US 비용결재</title>
+<meta name="theme-color" content="#0F2F54"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="비용결재"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<script src="config.js"></script>
+<style>
+:root{--navy:#0F2F54;--blue:#0B63CE;--ok:#1B7F4B;--no:#B3372E;--ink:#17212e;--sub:#5b6673;--line:#d9dee5;--bg:#f3f5f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #8ab8f0;outline-offset:1px}
+#app header{background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top)}
+#app header div{max-width:760px;margin:auto;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#app header span{font-size:14px;color:#cfdced;text-align:right}
+main{max-width:760px;margin:auto;padding:20px 16px 120px}
+h1{font-size:22px;line-height:1.4;margin:0 0 4px}
+h2{font-size:16px;margin:26px 0 8px}
+p{margin:0 0 12px}
+.sub{color:var(--sub);font-size:14px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px 18px;font-weight:700;min-height:46px}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{color:var(--no);border-color:var(--no)}
+.btn.link{border:0;background:none;color:var(--blue);padding:8px 0}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{border:0;background:none;padding:10px 14px;color:var(--sub);border-bottom:3px solid transparent;min-height:46px}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--blue)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 16px}
+.item:last-child{border-bottom:0}.item:hover{background:#f7f9fc}
+.item b{font-variant-numeric:tabular-nums}
+.item .r{text-align:right;white-space:nowrap}
+.st{font-size:14px;color:var(--sub)}.st.승인{color:var(--ok)}.st.반려{color:var(--no)}.st.mine{color:var(--blue);font-weight:700}
+.empty{padding:34px 16px;text-align:center;color:var(--sub)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.amt{font-size:30px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+label.f{display:block;margin-bottom:14px}
+label.f>span{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+label.f em{font-style:normal;font-weight:400;color:var(--sub);font-size:13px;margin-left:5px}
+label.f i{font-style:normal;color:var(--no)}
+input,select,textarea{width:100%;border:1px solid #b9c2cd;border-radius:6px;background:#fff;padding:10px 12px;min-height:46px}
+textarea{min-height:80px;resize:vertical;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px}
+.seg button{border:1px solid #b9c2cd;background:#fff;min-height:48px;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg [aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.it{border-top:1px solid var(--line);padding:14px 0 2px}
+.it .four{display:grid;grid-template-columns:repeat(4,1fr);gap:0 10px}
+.it label span{font-size:14px}
+table.kv{width:100%;border-collapse:collapse;margin-top:14px}
+.kv td{border-top:1px solid #e5e8ec;padding:10px 6px;vertical-align:top;white-space:pre-line}
+.kv td:first-child{color:var(--sub);width:88px;white-space:nowrap}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:24px 1fr auto;gap:0 10px;padding:9px 0;border-bottom:1px solid #e5e8ec}
+.flow li:last-child{border:0}
+.flow .n{width:24px;height:24px;border-radius:50%;border:1px solid #b9c2cd;font-size:13px;display:grid;place-items:center;color:var(--sub)}
+.flow .승인 .n{background:var(--ok);border-color:var(--ok);color:#fff}.flow .반려 .n{background:var(--no);border-color:var(--no);color:#fff}
+.flow .now .n{border:2px solid var(--blue);color:var(--blue);font-weight:700}
+.flow small{grid-column:2/4;color:var(--sub);font-size:14px;white-space:pre-line}
+.pic{display:block;max-width:100%;border:1px solid var(--line);margin:4px 0 14px}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:5}
+.bar>div{max-width:760px;margin:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .row .btn{flex:1}
+.msg{padding:11px 14px;border-radius:6px;margin-bottom:14px;background:#e6eff9}
+.msg.err{background:#fbe9e7;color:#8f281f}.msg.warn{background:#fdf3dc}
+.narrow{max-width:400px;margin:24px auto}
+@media(max-width:560px){.two{grid-template-columns:1fr}.it .four{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app"><main><p class="sub">불러오는 중…</p></main></div>
+<script>
+(function () {
+  var APP = !!window.API_URL, inst = null, root = document.getElementById('app'), auth, meta, me, S, gen = 0;
+  function h(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function usd(n) { return '$' + Number(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function $(q) { return root.querySelector(q); }
+  function mem(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  function call(action, extra) {
+    var q = JSON.stringify(Object.assign({ do: action, auth: auth }, extra || {}));
+    return new Promise(function (res, rej) {
+      function done(s) { var r = JSON.parse(s); if (r.ok) res(r.data); else rej(new Error(r.error)); }
+      if (window.API_URL) fetch(window.API_URL, { method: 'POST', body: q }).then(function (r) { return r.text(); }).then(done).catch(function () { rej(new Error('연결이 불안정합니다. 인터넷을 확인하고 다시 시도해 주세요.')); });
+      else if (window.google && google.script && google.script.run)
+        google.script.run.withSuccessHandler(done).withFailureHandler(function () { rej(new Error('연결이 불안정합니다. 다시 시도해 주세요.')); }).api(q);
+      else setTimeout(function () { done(window.api(q)); }, 60);
+    });
+  }
+
+  function page(html, who) {
+    root.innerHTML = '<header><div><b>SIM US 비용결재</b><span>' + h(who || (me ? (me.type === 'approver' ? me.name + ' ' + me.title : me.store || '') : '')) + '</span></div></header><main><div id="msg" role="status"></div>' + html + '</main>';
+    window.scrollTo(0, 0);
+  }
+  function say(t, cls) { var m = $('#msg'); m.innerHTML = t ? '<p class="msg ' + (cls || '') + '">' + h(t) + '</p>' : ''; if (t) m.scrollIntoView({ block: 'center' }); }
+  function on(q, fn) { root.querySelectorAll(q).forEach(function (el) { el.addEventListener('click', function () { fn(el); }); }); }
+  function busy(b, t) { b.dataset.t = b.dataset.t || b.textContent; b.disabled = !!t; b.textContent = t || b.dataset.t; }
+
+  function start(boot) {
+    var g = ++gen, saved = !boot.u && !boot.k; me = null; S = { tab: 'todo', store: '' };
+    auth = boot.u ? { u: boot.u, t: boot.t } : boot.k ? { d: boot.d, k: boot.k } : mem('simus-auth') || {};
+    page('<p class="sub">불러오는 중…</p>');
+    call('boot').then(function (m) {
+      if (g !== gen) return;
+      meta = m; me = m.me;
+      if (APP && boot.u) mem('simus-auth', auth);
+      if (!me) return login(); if (boot.d) return doc(boot.d); home();
+    }).catch(function (e) {
+      if (g !== gen) return;
+      if (saved && (auth.store || auth.u) && !/연결|오류/.test(e.message)) { auth = {}; mem('simus-auth', null); return call('boot').then(function (m) { meta = m; login(e.message); }); }
+      page(''); say(e.message, 'err');
+    });
+  }
+
+  function login(err) {
+    page('<div class="narrow"><h1>매장 접속</h1><p class="sub">매장을 고르고 본사에서 받은 접속코드를 입력하세요.<br>Select your store and enter the access code.</p><form id="lf"><label class="f"><span>매장<em>Store</em></span><select name="store" required><option value="">선택</option>' +
+      meta.stores.map(function (s) { return '<option>' + h(s) + '</option>'; }).join('') + '</select></label><label class="f"><span>접속코드<em>Access code</em></span><input name="code" type="password" inputmode="numeric" autocomplete="off" required></label><button class="btn main" style="width:100%">접속</button></form>' + (APP ? '<h2 style="margin-top:34px">결재자</h2><p class="sub">메일의 [결재하기] 버튼을 길게 눌러 링크를 복사한 뒤 붙여넣으세요. 처음 한 번만 하면 됩니다.</p><form id="pf"><label class="f"><span>결재 링크</span><input name="url" type="password" autocomplete="off" required></label><button class="btn" style="width:100%">결재자로 접속</button></form>' : '<p class="sub" style="margin-top:18px">결재자는 메일의 [결재하기] 버튼으로 들어오시면 됩니다.</p>') + '</div>', ' ');
+    if ($('#pf')) $('#pf').addEventListener('submit', function (e) { e.preventDefault(); var b = parse(e.target.url.value); if (b.u && b.t) start(b); else say('결재 링크가 아닙니다. 메일의 [결재하기] 버튼 링크를 복사해 주세요.', 'err'); });
+    if (err) say(err, 'err');
+    $('#lf').addEventListener('submit', function (e) {
+      e.preventDefault(); var f = e.target, b = f.querySelector('button');
+      auth = { store: f.store.value, code: f.code.value }; busy(b, '확인 중…');
+      call('boot').then(function (m) { meta = m; me = m.me; mem('simus-auth', auth); home(); }).catch(function (x) { auth = {}; busy(b); say(x.message, 'err'); });
+    });
+  }
+
+  // 휴대폰 뒤로가기: 문서·상신 화면에서는 앱이 닫히지 않고 목록으로 돌아간다.
+  function deep() { if (APP && !(history.state && history.state.deep)) history.pushState({ deep: 1 }, ''); }
+  function parse(s) { var o = {}; String(s).replace(/[?#&]([utdk])=([^&#\s]+)/g, function (_, k, v) { try { o[k] = decodeURIComponent(v); } catch (e) {} }); return o; }
+  function tip() {
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return '';
+    if (inst) return '<p style="margin-top:18px"><button class="btn" id="inst">휴대폰에 앱 설치</button></p>';
+    return /iPhone|iPad/.test(navigator.userAgent) ? '<p class="sub" style="margin-top:18px">Safari 공유 버튼에서 [홈 화면에 추가]를 누르면 앱으로 쓸 수 있습니다.</p>' : '';
+  }
+  if (APP) {
+    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); inst = e; });
+    addEventListener('popstate', function () { if (me && me.type !== 'doc' && !location.hash) home(); });
+    addEventListener('hashchange', function () { if (location.hash.length > 1) launch(); });
+  }
+  // 주소창에서 개인 토큰을 지운 뒤 시작한다.
+  function launch() { var b = parse(location.hash); history.replaceState(null, '', location.pathname); start(b); }
+
+  function home(note, cls) {
+    if (APP && history.state && history.state.deep) history.replaceState(null, '');
+    page('<p class="sub">불러오는 중…</p>');
+    call('list').then(function (l) { S.list = l; drawHome(); if (note) say(note, cls); }).catch(function (e) { say(e.message, 'err'); });
+  }
+  function drawHome() {
+    var ap = me.type === 'approver', l = S.list;
+    var tabs = ap ? [['todo', '결재할 건', function (d) { return d.mine; }], ['run', '진행 중', function (d) { return d.status === '진행' && !d.mine; }], ['done', '완료', function (d) { return d.status !== '진행'; }]]
+      : [['todo', '진행 중', function (d) { return d.status === '진행'; }], ['done', '완료', function (d) { return d.status !== '진행'; }]];
+    var cur = tabs.filter(function (t) { return t[0] === S.tab; })[0] || tabs[0], todo = l.filter(tabs[0][2]);
+    var rows = l.filter(cur[2]).filter(function (d) { return !S.store || d.store === S.store; });
+    var title = ap ? (todo.length ? '결재할 건 ' + todo.length + '건 · 합계 ' + usd(todo.reduce(function (s, d) { return s + d.amount; }, 0)) : '결재할 건이 없습니다') : h(me.store) + ' 비용결재';
+    page('<div class="top"><h1>' + title + '</h1><button class="btn main" id="new">새로 상신</button></div><div class="tabs" role="tablist">' +
+      tabs.map(function (t) { return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (t === cur) + '">' + t[1] + ' ' + l.filter(t[2]).length + '</button>'; }).join('') + '</div>' +
+      (ap ? '<label class="f"><select id="sf" aria-label="매장 선택"><option value="">전체 매장</option>' + meta.stores.map(function (s) { return '<option' + (s === S.store ? ' selected' : '') + '>' + h(s) + '</option>'; }).join('') + '</select></label>' : '') +
+      '<div class="list">' + (rows.map(function (d) {
+        return '<button class="item" data-id="' + h(d.id) + '"><span>' + h(d.title) + '</span><b class="r">' + usd(d.amount) + '</b><span class="st">' + h((ap ? d.store + ' · ' : '') + d.cat + ' · ' + d.by + ' · ' + d.at.slice(5, 10)) + '</span><span class="r st ' + (d.mine ? 'mine' : d.status) + '">' + h(d.mine ? '내 결재 차례' : d.cur ? d.cur + ' 대기' : d.status) + '</span></button>';
+      }).join('') || '<div class="empty">해당하는 문서가 없습니다.</div>') + '</div>' + (APP ? tip() : '') + (ap && !APP ? '' : '<button class="btn link" id="out">' + (ap ? '로그아웃' : '다른 매장으로 접속') + '</button>'));
+    on('#inst', function () { inst.prompt(); inst = null; });
+    on('[data-tab]', function (b) { S.tab = b.dataset.tab; drawHome(); });
+    on('.item', function (b) { doc(b.dataset.id); });
+    on('#new', function () { form(); });
+    on('#out', function () { auth = {}; me = null; mem('simus-auth', null); login(); });
+    if ($('#sf')) $('#sf').addEventListener('change', function (e) { S.store = e.target.value; drawHome(); });
+  }
+
+  function doc(id) {
+    deep();
+    page('<p class="sub">문서를 불러오는 중…</p>');
+    call('doc', { id: id }).then(function (d) {
+      var g = gen, head = d.status === '진행' ? d.line[d.step].name + ' ' + d.line[d.step].title + ' 결재 대기' : d.status === '승인' ? '최종 승인' : '반려';
+      page((me.type === 'doc' ? '' : '<button class="btn link" id="back">← 목록</button>') +
+        '<div class="panel"><div class="sub">' + h(d.id + ' · ' + d.at) + '</div><h1>[' + h(d.store) + '] ' + h(d.catLabel) + '</h1><p>' + h(d.title) + '</p><div class="amt">' + usd(d.amount) + '</div><p>상신 ' + h(d.byName) + ' · <b class="st ' + (d.mine ? 'mine' : d.status) + '">' + h(head) + '</b></p><table class="kv">' +
+        d.rows.map(function (r) { return '<tr><td>' + h(r[0]) + '</td><td>' + h(r[1]) + '</td></tr>'; }).join('') + '</table></div>' +
+        (d.files.length ? '<h2>사진 · 견적서</h2><div class="panel">' + d.files.map(function (f, i) { return '<div class="sub">' + h(f.name) + '</div><div data-f="' + i + '" class="sub">불러오는 중…</div>'; }).join('') + '</div>' : '') +
+        '<h2>결재 현황</h2><div class="panel"><ol class="flow">' + d.line.map(function (l, i) {
+          return '<li class="' + (l.act || (d.status === '진행' && i === d.step ? 'now' : '')) + '"><span class="n">' + (i + 1) + '</span><span>' + h(l.name + ' ' + l.title) + '</span><span class="st ' + (l.act || '') + '">' + h(l.act ? l.act + ' ' + l.at.slice(5) : d.status === '진행' && i === d.step ? '결재 대기' : '-') + '</span>' + (l.note ? '<small>' + h(l.note) + '</small>' : '') + '</li>';
+        }).join('') + '</ol><p class="sub" style="margin:10px 0 0">시각은 한국시간 기준입니다.</p></div>' +
+        (d.canRedo ? '<p style="margin-top:18px"><button class="btn main" id="redo">내용 고쳐서 다시 상신</button></p>' : '') + (d.mine ? '<div class="bar"><div id="act"></div></div>' : ''));
+      on('#back', function () { home(); }); on('#redo', function () { form(d); });
+      if (d.mine) actBar(d);
+      d.files.forEach(function (f, i) {
+        call('file', { id: id, i: i }).then(function (x) {
+          var el = $('[data-f="' + i + '"]'); if (g !== gen || !el) return; el.textContent = '';
+          if (/^image\//.test(x.mime)) { var im = new Image(); im.className = 'pic'; im.alt = x.name; im.src = 'data:' + x.mime + ';base64,' + x.b64; el.appendChild(im); }
+          else if (window.MOCK) el.textContent = '첨부됨 (PDF 열기는 체험판에서 지원하지 않습니다)';
+          else { var s = atob(x.b64), u = new Uint8Array(s.length); for (var j = 0; j < s.length; j++) u[j] = s.charCodeAt(j);
+            var a = document.createElement('a'); a.className = 'btn link'; a.textContent = 'PDF 내려받기'; a.download = x.name; a.href = URL.createObjectURL(new Blob([u], { type: x.mime })); el.appendChild(a); }
+        }).catch(function (e) { var el = $('[data-f="' + i + '"]'); if (el) el.textContent = e.message; });
+      });
+    }).catch(function (e) { page(me.type === 'doc' ? '' : '<button class="btn link" id="back">← 목록</button>'); on('#back', function () { home(); }); say(e.message, 'err'); });
+  }
+  function actBar(d) {
+    var box = $('#act');
+    box.innerHTML = '<div class="row"><button class="btn no" data-a="반려">반려</button><button class="btn ok" data-a="승인">승인</button></div>';
+    on('[data-a]', function (b) {
+      var a = b.dataset.a;
+      box.innerHTML = '<label class="f"><span>' + (a === '승인' ? usd(d.amount) + ' 승인합니다<em>의견은 선택</em>' : '반려 사유<em>상신자에게 메일로 전달됩니다</em>') + '</span><textarea id="note" maxlength="500"></textarea></label><p id="ae" class="msg err" hidden></p><div class="row"><button class="btn" id="cx">취소</button><button class="btn ' + (a === '승인' ? 'ok' : 'no') + '" id="go">' + a + ' 확정</button></div>';
+      if (a === '반려') $('#note').focus();
+      on('#cx', function () { actBar(d); });
+      on('#go', function (go) {
+        busy(go, '처리 중…'); $('#cx').disabled = true;
+        call('decide', { id: d.id, act: a, note: $('#note').value }).then(function (r) {
+          home(d.title + ' ' + usd(d.amount) + (a === '승인' ? ' 승인했습니다.' : ' 반려했습니다.') + (r.mail ? '' : ' 단, 다음 담당자에게 메일이 발송되지 않았습니다. 직접 알려 주세요.'), r.mail ? '' : 'warn');
+        }).catch(function (e) { busy(go); $('#cx').disabled = false; $('#ae').hidden = false; $('#ae').textContent = e.message; });
+      });
+    });
+  }
+
+  function form(old) {
+    deep();
+    var F = { cat: old ? old.cat : 'repair', vals: old ? Object.assign({}, old.vals) : {}, items: old && old.items.length ? old.items.map(function (i) { return Object.assign({}, i); }) : [{}], files: [], top: { title: old ? old.title : '', amount: old && !old.items.length ? old.amount : '', tax: old ? old.tax : '', store: old ? old.store : '', byName: old ? old.byName : mem('simus-by') || '', byEmail: me.email || mem('simus-mail') || '' } };
+    var nonce = Date.now() + '-' + Math.random().toString(36).slice(2), ap = me.type === 'approver';
+    function inp(k, label, en, o) {
+      o = o || {}; var v = o.val == null ? '' : o.val, a = ' data-k="' + k + '"' + (o.req ? ' required' : '') + (o.ph ? ' placeholder="' + h(o.ph) + '"' : '');
+      return '<label class="f"><span>' + label + (o.req ? ' <i>*</i>' : '') + '<em>' + en + '</em></span>' + (o.type === 'area' ? '<textarea maxlength="1000"' + a + '>' + h(v) + '</textarea>' : '<input type="' + (o.type || 'text') + '"' + (o.type === 'number' ? ' min="0" step="any" inputmode="decimal"' : ' maxlength="' + (o.max || 1000) + '"') + a + ' value="' + h(v) + '">') + '</label>';
+    }
+    function money() { return F.items.reduce(function (s, i) { return s + (Number(i.qty) || 0) * (Number(i.price) || 0); }, 0) + (Number(F.top.tax) || 0); }
+    function draw() {
+      var c = meta.cats[F.cat], fs = c.fields.map(function (f) { return inp('v.' + f.k, f.label, f.en, { type: f.type, req: f.req, ph: f.ph, val: F.vals[f.k] }); }).join('');
+      page('<button class="btn link" id="back">← 목록</button><h1>비용 상신</h1><p class="sub"><i style="font-style:normal;color:var(--no)">*</i> 표시는 필수 입력입니다.</p><div class="seg">' + Object.keys(meta.cats).map(function (k) { return '<button type="button" data-c="' + k + '" aria-pressed="' + (k === F.cat) + '">' + meta.cats[k].label + '</button>'; }).join('') + '</div><form id="ff">' +
+        (ap ? '<label class="f"><span>매장 <i>*</i></span><select data-k="t.store" required><option value="">선택</option>' + meta.stores.map(function (s) { return '<option' + (s === F.top.store ? ' selected' : '') + '>' + h(s) + '</option>'; }).join('') + '</select></label>' : '') +
+        inp('t.title', '제목', 'Title', { req: true, max: 100, val: F.top.title, ph: F.cat === 'repair' ? '예: 여자화장실 변기 급수연결기기 파손 수리' : '' }) + fs +
+        (c.items ? '<h2>품목</h2>' + F.items.map(function (it, i) {
+          return '<div class="it">' + inp('i.' + i + '.name', '기물명', 'Item', { req: true, max: 80, val: it.name }) + '<div class="four">' + inp('i.' + i + '.stock', '현재고', 'Stock', { type: 'number', req: true, val: it.stock }) + inp('i.' + i + '.par', '적정재고', 'Par', { type: 'number', req: true, val: it.par }) + inp('i.' + i + '.qty', '구매수량', 'Qty', { type: 'number', req: true, val: it.qty }) + inp('i.' + i + '.price', '단가 $', 'Price', { type: 'number', req: true, val: it.price }) + '</div>' + (F.items.length > 1 ? '<button type="button" class="btn link" data-del="' + i + '">이 품목 삭제</button>' : '') + '</div>';
+        }).join('') + '<p><button type="button" class="btn" id="add">품목 추가</button></p>' + inp('t.tax', 'Tax·배송비 $', 'Tax & shipping', { type: 'number', val: F.top.tax }) + '<p>총금액 <b class="amt" id="sum">' + usd(money()) + '</b></p>'
+          : inp('t.amount', F.cat === 'repair' ? '견적금액 $' : '금액 $', 'Amount (USD)', { type: 'number', req: true, val: F.top.amount })) +
+        '<h2>사진 · 견적서' + (c.needFile ? ' <i style="font-style:normal;color:var(--no)">*</i>' : '') + '</h2><p class="sub">사진 또는 PDF, 최대 ' + meta.maxFiles + '개' + (old ? '. 이전 문서의 첨부는 옮겨지지 않으니 다시 첨부해 주세요.' : '') + '</p><div id="fl"></div><p><button type="button" class="btn" id="pick">파일 선택 · 사진 촬영</button><input type="file" id="fi" accept="image/*,application/pdf" multiple hidden></p>' +
+        (ap ? '<p class="sub">' + h(me.name + ' ' + me.title) + ' 이름으로 상신되며, 본인 결재 단계는 자동 승인됩니다.</p>' : '<h2>상신자</h2><div class="two">' + inp('t.byName', '이름', 'Name', { req: true, max: 40, val: F.top.byName }) + inp('t.byEmail', '결과 받을 이메일', 'Email', { type: 'email', req: true, max: 100, val: F.top.byEmail }) + '</div>') +
+        '<div class="bar"><div class="row"><button class="btn main" id="send">상신하기</button></div></div></form>');
+      files();
+      on('#back', function () { home(); });
+      on('[data-c]', function (b) { F.cat = b.dataset.c; draw(); });
+      on('#add', function () { if (F.items.length < 20) { F.items.push({}); redraw(); } });
+      on('[data-del]', function (b) { F.items.splice(Number(b.dataset.del), 1); redraw(); });
+      on('#pick', function () { $('#fi').click(); });
+      $('#fi').addEventListener('change', function (e) { var l = [].slice.call(e.target.files); e.target.value = ''; addFiles(l); });
+      $('#ff').addEventListener('input', function (e) {
+        var k = e.target.dataset.k; if (!k) return; k = k.split('.');
+        if (k[0] === 'v') F.vals[k[1]] = e.target.value; else if (k[0] === 't') F.top[k[1]] = e.target.value; else F.items[k[1]][k[2]] = e.target.value;
+        if ($('#sum')) $('#sum').textContent = usd(money());
+      });
+      $('#ff').addEventListener('submit', function (e) {
+        e.preventDefault(); if (F.loading) return say('첨부 파일을 처리하는 중입니다. 잠시만 기다려 주세요.', 'warn');
+        var b = $('#send'); busy(b, '상신 중… 창을 닫지 마세요'); say('');
+        if (!ap) { mem('simus-by', F.top.byName); mem('simus-mail', F.top.byEmail); }
+        call('submit', { data: Object.assign({}, F.top, { cat: F.cat, vals: F.vals, items: F.items, files: F.files, nonce: nonce }) }).then(function (r) {
+          S.tab = ap ? 'run' : 'todo';
+          home(r.id + ' 상신했습니다.' + (r.mail ? '' : ' 단, 결재자에게 메일이 발송되지 않았습니다. 본사에 직접 알려 주세요.'), r.mail ? '' : 'warn');
+        }).catch(function (x) { busy(b); say(x.message, 'err'); });
+      });
+    }
+    function redraw() { var y = window.scrollY; draw(); window.scrollTo(0, y); }
+    function files() {
+      if (!$('#fl')) return;
+      $('#fl').innerHTML = F.files.map(function (f, i) { return '<div class="fl"><span>' + h(f.name) + '</span><button type="button" class="btn link" data-x="' + i + '">삭제</button></div>'; }).join('') + (F.loading ? '<p class="sub">처리 중…</p>' : '');
+      on('[data-x]', function (b) { F.files.splice(Number(b.dataset.x), 1); files(); });
+    }
+    function addFiles(l) {
+      if (F.files.length + l.length > meta.maxFiles) return say('첨부는 ' + meta.maxFiles + '개까지 가능합니다.', 'err');
+      F.loading = true; files();
+      Promise.all(l.map(function (f) { return prep(f).then(function (x) { F.files.push(x); }, function (e) { say(e.message, 'err'); }); })).then(function () { F.loading = false; files(); });
+    }
+    draw();
+  }
+  // 사진은 긴 변 1600px JPEG로 줄여 올린다(견적서 글씨가 읽히는 크기).
+  function prep(f) {
+    return new Promise(function (res, rej) {
+      if (f.type === 'application/pdf') {
+        if (f.size > 8 * 1024 * 1024) return rej(new Error(f.name + ': PDF는 8MB 이하만 첨부할 수 있습니다.'));
+        var r = new FileReader(); r.onload = function () { res({ name: f.name, mime: f.type, b64: r.result.split(',')[1] }); }; r.onerror = function () { rej(new Error(f.name + ': 파일을 읽지 못했습니다.')); }; return r.readAsDataURL(f);
+      }
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        res({ name: f.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', b64: c.toDataURL('image/jpeg', .82).split(',')[1] });
+      };
+      im.onerror = function () { rej(new Error(f.name + ': 열 수 없는 형식입니다. JPG·PNG·PDF로 첨부해 주세요.')); };
+      im.src = u;
+    });
+  }
+  window.ApprovalApp = { start: start, launch: launch };
+})();
+</script>
+<script>
+if (window.API_URL) ApprovalApp.launch(); else document.querySelector('#app main').textContent = '아직 서버가 연결되지 않았습니다. config.js에 서버 주소를 넣어 주세요.';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
